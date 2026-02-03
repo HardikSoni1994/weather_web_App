@@ -135,9 +135,18 @@ function updateWeeklyForecast(data) {
         const date = new Date(day.date);
         const dayName = getDayName(date);
         const isToday = date.toDateString() === today;
-        
-        // Get weather icon based on condition
-        const weatherIcon = getWeatherIcon(day.day.condition.text, day.day.condition.code);
+
+        // Get the average temperature for icon selection
+        const avgTemp = (day.day.maxtemp_c + day.day.mintemp_c) / 2;
+        const maxTemp = Math.round(day.day.maxtemp_c);
+        const minTemp = Math.round(day.day.mintemp_c);
+
+        // Get temperature class
+        const highTempClass = getTemperatureClass(maxTemp, 'high');
+        const lowTempClass = getTemperatureClass(minTemp, 'low');
+
+        // Get weather icon based on condition and Temperature
+        const weatherIcon = getWeatherIcon(day.day.condition.text, day.day.condition.code, 1, avgTemp);
         
         const forecastDay = document.createElement('div');
         forecastDay.className = `forecast-day ${isToday ? 'today' : ''}`;
@@ -155,6 +164,15 @@ function updateWeeklyForecast(data) {
     });
 }
 
+// Helper function to get temperature class
+function getTemperatureClass(temp, type = 'high') {
+    if (temp >= 30) return type === 'high' ? 'hot' : 'hot';
+    if (temp >= 20) return type === 'high' ? 'warm' : 'warm';
+    if (temp >= 10) return type === 'high' ? 'mild' : 'mild';
+    if (temp >= 0) return type === 'high' ? 'cool' : 'cool';
+    return type === 'high' ? 'cold' : 'cold';
+}
+
 // Helper function to get day name
 function getDayName(date) {
     const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -162,49 +180,76 @@ function getDayName(date) {
 }
 
 // Helper function to get weather icon based on condition code
-function getWeatherIcon(conditionText, conditionCode) {
+function getWeatherIcon(conditionText, conditionCode, isDay = 1, Temperature = null) {
     const condition = conditionText.toLowerCase();
+    const isDayTime = isDay === 1;
     
     // Clear/Sunny
     if (conditionCode === 1000) {
-        return '<i class="fas fa-sun"></i>';
+       return isDayTime ? '<i class="fas fa-sun" style="color: #FFD700;"></i>' : 
+                          '<i class="fas fa-moon" style="color: #F0F0F0;"></i>';
     }
     
     // Partly cloudy
     if (conditionCode === 1003) {
-        return '<i class="fas fa-cloud-sun"></i>';
+        return isDayTime ? '<i class="fas fa-cloud-sun" style="color: #FFA500;"></i>' : 
+                          '<i class="fas fa-cloud-moon" style="color: #C0C0C0;"></i>';
     }
     
     // Cloudy
     if (conditionCode === 1006 || conditionCode === 1009) {
-        return '<i class="fas fa-cloud"></i>';
+        return '<i class="fas fa-cloud" style="color: #808080"></i>';
+    }
+
+    // Mist/Fog
+    if (conditionCode >= 1030 && conditionCode <= 1135) {
+        return '<i class="fas fa-smog" style="color: #A9A9A9;"></i>';
     }
     
-    // Rain
-    if (conditionCode >= 1063 && conditionCode <= 1201) {
-        if (condition.includes('heavy') || condition.includes('torrential')) {
-            return '<i class="fas fa-cloud-showers-heavy"></i>';
-        }
-        return '<i class="fas fa-cloud-rain"></i>';
+    // Light Rain / Drizzle
+    if ((conditionCode >= 1063 && conditionCode <= 1072) ||
+        (conditionCode >= 1150 && conditionCode <= 1180)) { 
+        return '<i class="fas fa-cloud-rain" style="color: #4682B4"></i>';
+    }
+
+    // Moderate/Heavy rain
+    if (conditionCode >= 1183 && conditionCode <= 1201) {
+        return '<i class="fas fa-cloud-showers-heavy" style="color: #1E90FF;"></i>';
     }
     
     // Snow
     if (conditionCode >= 1066 && conditionCode <= 1237) {
-        return '<i class="fas fa-snowflake"></i>';
+        return '<i class="fas fa-snowflake" style="color: #ADD8E6"></i>';
     }
-    
+
     // Thunderstorm
     if (conditionCode >= 1273 && conditionCode <= 1282) {
-        return '<i class="fas fa-bolt"></i>';
+        return '<i class="fas fa-bolt" style="color: #FFD700"></i>';
     }
     
     // Fog/Mist
     if (conditionCode >= 1030 && conditionCode <= 1135) {
         return '<i class="fas fa-smog"></i>';
     }
+
+    // Temperature-based icons
+    if (temperature !== null) {
+        if (temperature <= 0) {
+            return '<i class="fas fa-thermometer-empty" style="color: #87CEEB;"></i>';
+        } else if (temperature > 0 && temperature <= 10) {
+            return '<i class="fas fa-thermometer-quarter" style="color: #6495ED;"></i>';
+        } else if (temperature > 10 && temperature <= 20) {
+            return '<i class="fas fa-thermometer-half" style="color: #FFA500;"></i>';
+        } else if (temperature > 20 && temperature <= 30) {
+            return '<i class="fas fa-thermometer-three-quarters" style="color: #FF8C00;"></i>';
+        } else {
+            return '<i class="fas fa-thermometer-full" style="color: #FF4500;"></i>';
+        }
+    }
     
     // Default icon
-    return '<i class="fas fa-cloud"></i>';
+    return isDayTime ? '<i class="fas fa-cloud-sun" style="color: #FFA500;"></i>' : 
+                      '<i class="fas fa-cloud-moon" style="color: #C0C0C0;"></i>';
 }
 
 // Fetch weather for other cities
