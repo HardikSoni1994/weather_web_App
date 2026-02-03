@@ -3,69 +3,198 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather App Pro</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <title>Weather Forecast App</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-
-    <div class="main-container">
-        <aside class="sidebar">
-            <div class="nav-icons">
-                <div class="logo"><span class="material-symbols-rounded" style="color: #3498db;">cloud</span></div>
-                <div class="icon"><span class="material-symbols-rounded" style="color: #3498db;">home</span></div>
-                <div class="icon"><span class="material-symbols-rounded">grid_view</span></div>
-                <div class="icon"><span class="material-symbols-rounded" style="color: red;">location_on</span></div>
-                <div class="icon"><span class="material-symbols-rounded">settings</span></div>
-            </div>
-        </aside>
-
-        <div class="weather-display">
-            <!-- <h2><p id="current-date" style="font-size: 14px; opacity: 1;"></p></h2> -->
-            <p id="current-date-time" style="font-size: 1.1rem; opacity: 0.9; margin-top: 5px; font-weight: 500;"></p>
-            <div class="top-header">
-                <p>Welcome, <strong>Hardik Soni</strong></p>
-                <div class="search-bar">
-                    <input type="text" id="cityInput" placeholder="Search city...">
-                    <button id="searchBtn"><span class="material-symbols-rounded">search</span></button>
-                </div>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="welcome-section">
+                <h1>Welcome</h1>
+                <h2 class="location-name" id="main-location">Califn Danang</h2>
             </div>
             
-            <div class="weather-content-grid">
-                <div class="hero-text">
-                    <div class="forecast-tag">Weather Forecast</div>
-                    <h1 id="main-condition">Storm with Heavy Rain</h1>
-                    <p id="sub-details">Partly cloudy with occasional snow showers...</p>
+            <div class="search-container">
+                <input type="text" id="city-search" placeholder="Search city...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </header>
 
-                    <div class="sky-path">
-                        <div id="celestial-body">
-                            <span class="material-symbols-rounded" id="sky-icon">light_mode</span>
+        <!-- Main Weather Forecast -->
+        <main class="main-content">
+            <div class="weather-title">
+                <h2>Weather Forecast</h2>
+                <div class="date-time" id="current-datetime"></div>
+            </div>
+            
+            <div class="weather-card main-weather">
+                <div class="weather-status">
+                    <h3 id="weather-condition">Storm with Heavy Rain</h3>
+                    <p id="weather-details">Partly cloudy with occasional snow showers. High around 50°F. Wind from the east 11 to 21 mph. Snow chance is 40%, with rainfall expected to be less than an inch.</p>
+                </div>
+                
+                <div class="weather-icon">
+                    <div class="sun-moon-container">
+                        <div class="sun" id="sun"></div>
+                        <div class="moon" id="moon"></div>
+                        <div class="clouds">
+                            <div class="cloud cloud1"></div>
+                            <div class="cloud cloud2"></div>
+                            <div class="cloud cloud3"></div>
+                        </div>
+                    </div>
+                    <!-- Weather Effect Containers -->
+                <div class="weather-effects">
+                    <!-- Rain Effect -->
+                    <div class="rain-effect" id="rain-effect">
+                        <div class="raindrop" style="--i:1;"></div>
+                        <div class="raindrop" style="--i:2;"></div>
+                        <div class="raindrop" style="--i:3;"></div>
+                        <div class="raindrop" style="--i:4;"></div>
+                        <div class="raindrop" style="--i:5;"></div>
+                        <div class="raindrop" style="--i:6;"></div>
+                        <div class="raindrop" style="--i:7;"></div>
+                        <div class="raindrop" style="--i:8;"></div>
+                        <div class="raindrop" style="--i:9;"></div>
+                        <div class="raindrop" style="--i:10;"></div>
+                    </div>
+                    <!-- Storm Effect -->
+                    <div class="storm-effect" id="storm-effect">
+                        <div class="lightning"></div>
+                        <div class="wind-particle" style="--i:1;"></div>
+                        <div class="wind-particle" style="--i:2;"></div>
+                        <div class="wind-particle" style="--i:3;"></div>
+                    </div>
+                    <!-- Dust Effect -->
+                    <div class="dust-effect" id="dust-effect">
+                        <div class="dust-particle" style="--i:1;"></div>
+                        <div class="dust-particle" style="--i:2;"></div>
+                        <div class="dust-particle" style="--i:3;"></div>
+                        <div class="dust-particle" style="--i:4;"></div>
+                        <div class="dust-particle" style="--i:5;"></div>
+                        <div class="dust-particle" style="--i:6;"></div>
+                    </div>
+
+                </div>
+                </div>
+                <div class="temperature">
+                    <div class="current-temp" id="current-temp">11°</div>
+                    <div class="temp-range">
+                        <span id="min-temp">11°</span> / 
+                        <span id="max-temp">19°</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Weather Details -->
+            <div class="weather-details-grid">
+                <div class="detail-card">
+                    <div class="detail-icon"><i class="fas fa-wind"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">Wind</span>
+                        <span class="detail-value" id="wind-speed">19 mph</span>
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <div class="detail-icon"><i class="fas fa-tint"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">Humidity</span>
+                        <span class="detail-value" id="humidity">40%</span>
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <div class="detail-icon"><i class="fas fa-eye"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">Visibility</span>
+                        <span class="detail-value" id="visibility">15 km</span>
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <div class="detail-icon"><i class="fas fa-thermometer-half"></i></div>
+                    <div class="detail-info">
+                        <span class="detail-label">Feels Like</span>
+                        <span class="detail-value" id="feels-like">12°</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7-Day Forecast Section -->
+            <div class="weekly-forecast">
+                <h3>7-Day Forecast</h3>
+                <div class="forecast-container" id="forecast-container">
+                    <!-- Forecast days will be dynamically added here -->
+                    <div class="forecast-day loading">
+                        <div class="day-name">Mon</div>
+                        <div class="day-icon"><i class="fas fa-cloud-sun"></i></div>
+                        <div class="day-temp">25°/18°</div>
+                    </div>
+                    <!-- More days will be added by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Other Cities Forecast -->
+            <div class="other-cities">
+                <h3>Other Cities</h3>
+                <div class="cities-grid">
+                    <div class="city-card" data-city="London">
+                        <div class="city-name">London</div>
+                        <div class="city-weather">Light Rain</div>
+                        <div class="city-temp">10°C</div>
+                        <div class="city-details">
+                            <span><i class="fas fa-wind"></i> 19 mph</span>
+                            <span><i class="fas fa-moon"></i> 40%</span>
+                            <span><i class="fas fa-road"></i> 15km</span>
                         </div>
                     </div>
                     
-                    <div class="weekly-preview">
-                        <div class="day-item">11° <span class="material-symbols-rounded" style="color: #FFD700;">light_mode</span></div>
-                        <div class="day-item">13° <span class="material-symbols-rounded" style="color: #87CEEB;">cloud</span></div>
-                        <div class="day-item">14° <span class="material-symbols-rounded" style="color: #4682B4;">thunderstorm</span></div>
-                        <div class="day-item">10° <span class="material-symbols-rounded" style="color: #ADD8E6;">ac_unit</span></div>
+                    <div class="city-card" data-city="New York">
+                        <div class="city-name">New York</div>
+                        <div class="city-weather">Cloudy</div>
+                        <div class="city-temp">9°C</div>
+                        <div class="city-details">
+                            <span><i class="fas fa-wind"></i> 12 mph</span>
+                            <span><i class="fas fa-cloud"></i> 85%</span>
+                            <span><i class="fas fa-road"></i> 10km</span>
+                        </div>
                     </div>
-                </div>
-
-                <div class="side-panels">
-                    <div class="temp-card">
-                        <p><span class="material-symbols-rounded">location_on</span> Central Jakarta</p>
-                        <h2 id="current-tempreture">10°C</h2>
-                        <div class="weather-stats">
-                            <span><span class="material-symbols-rounded">air</span> 19 mph</span>
-                            <span><span class="material-symbols-rounded">water_drop</span> 40%</span>
+                    
+                    <div class="city-card" data-city="New Delhi">
+                        <div class="city-name">New Delhi</div>
+                        <div class="city-weather">Sunny</div>
+                        <div class="city-temp">14°</div>
+                        <div class="city-details">
+                            <span><i class="fas fa-wind"></i> 8 mph</span>
+                            <span><i class="fas fa-sun"></i> 10%</span>
+                            <span><i class="fas fa-road"></i> 20km</span>
+                        </div>
+                    </div>
+                    
+                    <div class="city-card" data-city="Bali">
+                        <div class="city-name">Bali</div>
+                        <div class="city-weather">Partly Cloudy</div>
+                        <div class="city-temp">28°C</div>
+                        <div class="city-details">
+                            <span><i class="fas fa-wind"></i> 15 mph</span>
+                            <span><i class="fas fa-cloud-sun"></i> 60%</span>
+                            <span><i class="fas fa-road"></i> 25km</span>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Weather Data from <a href="https://www.weatherapi.com/" target="_blank">WeatherAPI.com</a></p>
+            <p class="update-time">Last Updated: <span id="update-time">Just now</span></p>
+        </footer>
     </div>
 
-    <script src="js/script.js"></script>
+    <script src="assets/js/script.js"></script>
 </body>
 </html>
